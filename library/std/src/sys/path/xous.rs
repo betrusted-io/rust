@@ -2,10 +2,7 @@ use crate::ffi::OsStr;
 use crate::io;
 use crate::path::{Path, PathBuf, Prefix};
 
-#[inline]
-pub fn is_sep_byte(b: u8) -> bool {
-    b == b'/' || b == b':'
-}
+path_separator_bytes!(b'/', b':');
 
 #[inline]
 pub fn is_verbatim_sep(b: u8) -> bool {
@@ -18,8 +15,6 @@ pub fn parse_prefix(_: &OsStr) -> Option<Prefix<'_>> {
 }
 
 pub const HAS_PREFIXES: bool = false;
-pub const MAIN_SEP_STR: &str = "/";
-pub const MAIN_SEP: char = '/';
 pub const ALLOWED_SEP: &[char] = &['/', ':'];
 
 /// Make a POSIX path absolute without changing its semantics.
