@@ -204,7 +204,7 @@ impl TcpListener {
         .map(|res| res[0] as _)?)
     }
 
-    pub fn set_hop_limit_v6(&self, hlim: u8) -> io::Result<()> {
+    pub fn set_hop_limit_v6(&self, _hlim: u8) -> io::Result<()> {
         unimpl!();
     }
 
